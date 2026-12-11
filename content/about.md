@@ -11,6 +11,7 @@ Hoy me enfoco en **integraciones con IA** (MCP, agentes), **plataformas SaaS** y
 
 ## Proyectos
 
+- [Clente CRM](https://molavec.github.io/clente-crm/): CRM open source y autoalojado para pymes, con tablero Kanban y agentes IA vía MCP ([código](https://github.com/molavec/clente-crm)).
 - [mcp-api-client](https://github.com/molavec/mcp-api-client): servidor MCP que convierte una API REST en herramientas para IA a partir de un YAML.
 - [Teamspaces](https://teamspaces.online): plataforma SaaS para gestionar espacios de trabajo.
 - [Queonda.ART](https://queonda.art): agencia de marketing digital y desarrollo web.

@@ -13,6 +13,7 @@ export const site = {
     email: 'mailto:molavec@gmail.com',
   },
   projects: [
+    { name: 'Clente CRM', url: 'https://molavec.github.io/clente-crm/', description: 'CRM open source y autoalojado para pymes: tablero Kanban, listas con vistas guardadas y agentes IA vía MCP.', stack: ['Nuxt', 'PostgreSQL'] },
     { name: 'mcp-api-client', url: 'https://github.com/molavec/mcp-api-client', description: 'Servidor MCP que convierte una API REST en herramientas para IA desde un YAML.', stack: ['TypeScript', 'MCP'] },
     { name: 'Teamspaces', url: 'https://teamspaces.online', description: 'Plataforma SaaS para gestionar espacios de trabajo.', stack: ['Vue', 'Nuxt'] },
     { name: 'Queonda.ART', url: 'https://queonda.art', description: 'Agencia de marketing digital y desarrollo web.', stack: ['Vue', 'WordPress'] },
