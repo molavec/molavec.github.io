@@ -1,0 +1,41 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+@plugin "daisyui" {
+  themes: light --default, dark --prefersdark;
+}
+
+/* Ajustes minimalistas sobre los temas base */
+@plugin "daisyui/theme" {
+  name: "light";
+  default: true;
+  --color-base-100: oklch(99% 0 0);
+  --color-base-200: oklch(96.5% 0 0);
+  --color-base-300: oklch(92% 0 0);
+  --color-base-content: oklch(22% 0.01 260);
+  --color-primary: oklch(55% 0.17 255);
+  --color-primary-content: oklch(98% 0 0);
+  --radius-box: 0.75rem;
+  --radius-field: 0.5rem;
+}
+@plugin "daisyui/theme" {
+  name: "dark";
+  prefersdark: true;
+  --color-base-100: oklch(18% 0.01 260);
+  --color-base-200: oklch(22% 0.01 260);
+  --color-base-300: oklch(28% 0.012 260);
+  --color-base-content: oklch(90% 0.005 260);
+  --color-primary: oklch(72% 0.14 250);
+  --color-primary-content: oklch(18% 0.01 260);
+  --radius-box: 0.75rem;
+  --radius-field: 0.5rem;
+}
+
+/* Shiki: usa la variante oscura cuando el tema es dark */
+[data-theme="dark"] .shiki,
+[data-theme="dark"] .shiki span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+}
+
+.font-mono-tight { font-family: ui-monospace, "JetBrains Mono", "Fira Code", monospace; letter-spacing: -0.01em; }

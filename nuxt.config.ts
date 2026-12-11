@@ -1,0 +1,32 @@
+// https://nuxt.com/docs/api/configuration/nuxt-config
+import tailwindcss from '@tailwindcss/vite'
+
+export default defineNuxtConfig({
+  modules: ['@nuxt/content'],
+  devtools: { enabled: true },
+  css: ['~/assets/css/main.css'],
+  vite: { plugins: [tailwindcss()] },
+  app: {
+    head: {
+      htmlAttrs: { lang: 'es' },
+      title: 'Miguel Olave',
+      meta: [
+        { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+        { name: 'description', content: 'Notas sobre código, Vue/Nuxt, TypeScript e integraciones con IA.' },
+      ],
+      // Aplica el tema guardado antes de pintar, para evitar el parpadeo
+      script: [{
+        innerHTML: `(function(){try{var t=localStorage.getItem('theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){}})()`,
+        tagPosition: 'head',
+      }],
+    },
+  },
+  content: {
+    build: {
+      markdown: {
+        highlight: { theme: { default: 'github-light', dark: 'github-dark' } },
+      },
+    },
+  },
+  compatibilityDate: '2024-04-03',
+})
