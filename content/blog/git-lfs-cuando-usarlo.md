@@ -52,6 +52,11 @@ GitHub soporta LFS sin problemas, pero trae cosas que hay que cuidar:
 - ✅ Repos donde el historial ya pesa demasiado por binarios.
 - ❌ Imágenes web de pocos KB, como las de un blog. Es mejor comprimirlas bien y guardarlas directamente en Git.
 
-Más detalles en [About Git Large File Storage](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-git-large-file-storage) y en la [tabla de uso incluido por plan](https://docs.github.com/en/billing/reference/product-usage-included).
-
 En el [siguiente artículo](/blog/archivos-e-imagenes-en-github-pages) cuento cómo trabajo las imágenes de este blog en GitHub Pages y qué pasaría si usara LFS ahí.
+
+## Referencias
+
+- [About Git Large File Storage](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-git-large-file-storage), GitHub Docs
+- [Git Large File Storage billing](https://docs.github.com/billing/managing-billing-for-git-large-file-storage/about-billing-for-git-large-file-storage), GitHub Docs
+- [Product usage included with each plan](https://docs.github.com/en/billing/reference/product-usage-included), GitHub Docs
+- [New Enterprise accounts have metered billing for Git LFS](https://github.blog/changelog/2024-06-03-new-enterprise-accounts-have-metered-billing-for-git-lfs/), GitHub Changelog (2024, precios de excedente para Enterprise)
