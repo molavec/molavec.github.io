@@ -17,7 +17,7 @@ export default defineNuxtConfig({
       ],
       // Aplica el tema guardado antes de pintar, para evitar el parpadeo
       script: [{
-        innerHTML: `(function(){try{var t=localStorage.getItem('theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){}})()`,
+        innerHTML: `(function(){try{var t=localStorage.getItem('theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t);document.documentElement.classList.toggle('dark',t==='dark')}catch(e){}})()`,
         tagPosition: 'head',
       }],
     },

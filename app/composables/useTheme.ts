@@ -13,6 +13,8 @@ export function useTheme() {
   function setTheme(value: Theme) {
     theme.value = value
     document.documentElement.setAttribute('data-theme', value)
+    // Nuxt Studio detecta el modo oscuro por la clase `dark` en <html>
+    document.documentElement.classList.toggle('dark', value === 'dark')
     localStorage.setItem('theme', value)
   }
 
