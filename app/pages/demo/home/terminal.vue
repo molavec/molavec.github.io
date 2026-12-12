@@ -23,7 +23,7 @@ useSeoMeta({ title: `Home B · Terminal · ${site.name}` })
       <ul class="space-y-1">
         <li v-for="p in posts" :key="p.path">
           <NuxtLink :to="p.path" class="flex flex-col sm:flex-row gap-x-4 rounded-field px-2 py-2 -mx-2 hover:bg-base-200">
-            <span class="text-xs text-base-content/50 sm:w-24 shrink-0 sm:pt-0.5">{{ p.date }}</span>
+            <span class="text-xs text-base-content/50 sm:w-24 shrink-0 sm:pt-0.5">{{ p.date.slice(0, 10) }}</span>
             <span class="text-sm">
               <span class="hover:text-primary">{{ p.title }}</span>
               <span v-for="t in p.tags" :key="t" class="text-base-content/40"> #{{ t }}</span>

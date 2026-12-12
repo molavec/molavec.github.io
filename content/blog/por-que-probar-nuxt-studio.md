@@ -27,7 +27,7 @@ En *Page Settings* editas el título, la descripción, la fecha o los tags con u
 
 ## 4. Gestor de medios
 
-La pestaña *Media* permite subir y elegir imágenes sin copiarlas a mano a la carpeta `public/`.
+La pestaña *Media* permite subir y elegir imágenes sin copiarlas a mano a la carpeta `public/`. Eso sí, si publicas en GitHub Pages conviene comprimirlas antes; lo explico en [Archivos e imágenes en GitHub Pages](/blog/archivos-e-imagenes-en-github-pages).
 
 ## 5. Tus cambios son commits en Git
 

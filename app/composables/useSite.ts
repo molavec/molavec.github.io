@@ -29,5 +29,5 @@ export function usePosts(limit?: number) {
 }
 
 export function formatDate(date: string) {
-  return new Date(date + 'T12:00:00').toLocaleDateString('es-CL', { year: 'numeric', month: 'short', day: 'numeric' })
+  return new Date(date.slice(0, 10) + 'T12:00:00').toLocaleDateString('es-CL', { year: 'numeric', month: 'short', day: 'numeric' })
 }
