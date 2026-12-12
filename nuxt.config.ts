@@ -2,7 +2,7 @@
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineNuxtConfig({
-  modules: ['@nuxt/content'],
+  modules: ['@nuxt/content', 'nuxt-studio'],
   devtools: { enabled: true },
   css: ['~/assets/css/main.css'],
   vite: { plugins: [tailwindcss()] },
@@ -27,6 +27,14 @@ export default defineNuxtConfig({
       markdown: {
         highlight: { theme: { default: 'github-light', dark: 'github-dark' } },
       },
+    },
+  },
+  studio: {
+    repository: {
+      provider: 'github',
+      owner: 'molavec',
+      repo: 'molavec.github.io',
+      branch: 'main',
     },
   },
   compatibilityDate: '2024-04-03',

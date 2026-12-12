@@ -12,6 +12,7 @@
     "@nuxt/content": "^3.16.1",
     "better-sqlite3": "^13.2.0",
     "nuxt": "^4.7.1",
+    "nuxt-studio": "1.8.2",
     "vue": "^3.5.43",
     "vue-router": "^5.3.1"
   },
