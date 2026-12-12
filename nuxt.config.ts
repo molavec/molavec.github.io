@@ -2,7 +2,7 @@
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineNuxtConfig({
-  modules: ['@nuxt/content', 'nuxt-studio'],
+  modules: ['@nuxt/content', 'nuxt-studio', '@nuxtjs/seo'],
   devtools: { enabled: true },
   css: ['~/assets/css/main.css'],
   vite: { plugins: [tailwindcss()] },
@@ -37,5 +37,14 @@ export default defineNuxtConfig({
       branch: 'main',
     },
   },
+  site: {
+    url: 'https://molavec.github.io',
+    name: 'Miguel Olave',
+    description: 'Notas sobre código, Vue/Nuxt, TypeScript e integraciones con IA.',
+    defaultLocale: 'es',
+  },
+  ogImage: { defaults: { width: 1200, height: 630 } },
+  robots: { disallow: ['/demo', '/_studio'] },
+  sitemap: { exclude: ['/demo/**'] },
   compatibilityDate: '2024-04-03',
 })

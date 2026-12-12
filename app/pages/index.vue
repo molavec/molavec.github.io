@@ -2,7 +2,15 @@
 // Home (basada en la variante A de /demo/home/minimal)
 definePageMeta({ layout: 'bare' })
 const { data: posts } = await usePosts(5)
-useSeoMeta({ title: `${site.name} · ${site.role}` })
+useSeoMeta({
+  title: `${site.name} · ${site.role}`,
+  description: site.bio,
+  ogTitle: `${site.name} · ${site.role}`,
+  ogDescription: site.bio,
+  ogType: 'website',
+  twitterCard: 'summary_large_image',
+})
+defineOgImage('Blog', { title: `${site.name}`, description: `${site.role} · ${site.tagline}` })
 </script>
 
 <template>

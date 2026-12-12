@@ -4,7 +4,21 @@ const { data: post } = await useAsyncData('post-' + route.path, () =>
   queryCollection('blog').path(route.path).first(),
 )
 if (!post.value) throw createError({ statusCode: 404, statusMessage: 'Artículo no encontrado', fatal: true })
-useSeoMeta({ title: () => `${post.value?.title} · ${site.name}`, description: () => post.value?.description })
+useSeoMeta({
+  title: () => `${post.value?.title} · ${site.name}`,
+  description: () => post.value?.description,
+  ogTitle: () => post.value?.title,
+  ogDescription: () => post.value?.description,
+  ogType: 'article',
+  articlePublishedTime: () => post.value?.date,
+  articleTag: () => post.value?.tags,
+  twitterCard: 'summary_large_image',
+})
+defineOgImage('Blog', {
+  title: post.value?.title,
+  description: post.value?.description,
+  kicker: formatDate(post.value?.date ?? ''),
+})
 </script>
 
 <template>
