@@ -1,8 +1,12 @@
 ---
 title: ¿Se puede usar Nuxt Studio en GitHub Pages?
+date: '2026-12-12'
 description: Por qué el editor de Nuxt Studio no funciona en un sitio estático y tres formas de usarlo sin dejar GitHub Pages.
-date: "2026-12-12"
-tags: [nuxt, nuxt-studio, github-pages]
+draft: false
+tags:
+  - nuxt
+  - nuxt-studio
+  - github-pages
 ---
 
 Instalé [Nuxt Studio](https://nuxt.studio) en este blog para editar los posts desde el navegador. Instalarlo es fácil:
