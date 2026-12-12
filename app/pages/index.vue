@@ -8,9 +8,9 @@ useSeoMeta({ title: `${site.name} · ${site.role}` })
 <template>
   <div class="mx-auto max-w-2xl px-4 py-16 sm:py-24 space-y-20">
     <section class="space-y-6">
-      <div class="avatar avatar-placeholder">
-        <div class="w-14 rounded-full bg-base-300 text-base-content">
-          <span class="font-semibold">MO</span>
+      <div class="avatar">
+        <div class="w-20 rounded-full bg-primary/20 ring-2 ring-primary/30 ring-offset-2 ring-offset-base-100">
+          <img src="/avatar.webp" :alt="site.name" width="384" height="384">
         </div>
       </div>
       <h1 class="text-4xl sm:text-5xl font-semibold tracking-tight leading-tight">
