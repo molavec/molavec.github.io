@@ -1,7 +1,7 @@
 export type Theme = 'light' | 'dark'
 
 export function useTheme() {
-  const theme = useState<Theme>('theme', () => 'light')
+  const theme = useState<Theme>('theme', () => 'dark')
 
   if (import.meta.client) {
     onMounted(() => {

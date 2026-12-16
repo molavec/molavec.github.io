@@ -2,13 +2,13 @@
 @plugin "@tailwindcss/typography";
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 @plugin "daisyui" {
-  themes: light --default, dark --prefersdark;
+  themes: dark --default, light;
 }
 
 /* Ajustes minimalistas sobre los temas base */
 @plugin "daisyui/theme" {
   name: "light";
-  default: true;
+  default: false;
   --color-base-100: oklch(99% 0 0);
   --color-base-200: oklch(96.5% 0 0);
   --color-base-300: oklch(92% 0 0);
@@ -20,6 +20,7 @@
 }
 @plugin "daisyui/theme" {
   name: "dark";
+  default: true;
   prefersdark: true;
   --color-base-100: oklch(18% 0.01 260);
   --color-base-200: oklch(22% 0.01 260);
