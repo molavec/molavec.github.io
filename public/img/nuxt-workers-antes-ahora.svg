@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 560" width="720" height="560" role="img" aria-label="Antes: un proyecto Pages con los estáticos y Pages Functions aparte. Ahora: un único Worker con estáticos y servidor." font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker></defs>
+<rect width="720" height="560" rx="16" fill="#0f172a"/>
+<text x="24" y="36" text-anchor="start" font-size="20" font-weight="700" fill="#f8fafc">Antes: Cloudflare Pages</text>
+<rect x="24" y="54" width="672" height="170" rx="10" fill="#111c33" stroke="#64748b" stroke-width="2"/>
+<text x="360.0" y="145.0" text-anchor="middle" font-size="18" font-weight="600" fill="#f8fafc"></text>
+<text x="44" y="82" text-anchor="start" font-size="15" font-weight="600" fill="#94a3b8">Proyecto Pages</text>
+<rect x="52" y="98" width="286" height="100" rx="10" fill="#1e293b" stroke="#4ade80" stroke-width="2"/>
+<text x="195.0" y="134.0" text-anchor="middle" font-size="18" font-weight="600" fill="#f8fafc">Sitio estático</text>
+<text x="195.0" y="156.0" text-anchor="middle" font-size="14" fill="#cbd5e1">La base de la plataforma</text>
+<text x="195.0" y="176.0" text-anchor="middle" font-size="14" fill="#cbd5e1">HTML, CSS, JS, imágenes</text>
+<rect x="382" y="98" width="286" height="100" rx="10" fill="#1e293b" stroke="#fb923c" stroke-width="2"/>
+<text x="525.0" y="134.0" text-anchor="middle" font-size="18" font-weight="600" fill="#f8fafc">Pages Functions</text>
+<text x="525.0" y="156.0" text-anchor="middle" font-size="14" fill="#cbd5e1">Añadido posterior para SSR y API</text>
+<text x="525.0" y="176.0" text-anchor="middle" font-size="14" fill="#cbd5e1">(por debajo, un Worker)</text>
+<text x="360" y="155" text-anchor="middle" font-size="28" font-weight="400" fill="#94a3b8">+</text>
+<path d="M360 240L360 294" stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="378" y="272" text-anchor="start" font-size="14" font-weight="400" fill="#94a3b8">Cloudflare unifica ambos</text>
+<text x="24" y="324" text-anchor="start" font-size="20" font-weight="700" fill="#f8fafc">Ahora: Workers con Static Assets</text>
+<rect x="24" y="342" width="672" height="194" rx="10" fill="#111c33" stroke="#60a5fa" stroke-width="2"/>
+<text x="360.0" y="445.0" text-anchor="middle" font-size="18" font-weight="600" fill="#f8fafc"></text>
+<text x="44" y="370" text-anchor="start" font-size="15" font-weight="600" fill="#93c5fd">Un solo Worker, un solo despliegue</text>
+<rect x="52" y="388" width="286" height="120" rx="10" fill="#1e293b" stroke="#4ade80" stroke-width="2"/>
+<text x="195.0" y="424.0" text-anchor="middle" font-size="18" font-weight="600" fill="#f8fafc">Static Assets</text>
+<text x="195.0" y="446.0" text-anchor="middle" font-size="14" fill="#cbd5e1">.output/public</text>
+<text x="195.0" y="466.0" text-anchor="middle" font-size="14" fill="#cbd5e1">CSS, JS de cliente, imágenes</text>
+<text x="195.0" y="486.0" text-anchor="middle" font-size="14" fill="#cbd5e1">No ejecuta tu código</text>
+<rect x="382" y="388" width="286" height="120" rx="10" fill="#1e293b" stroke="#fb923c" stroke-width="2"/>
+<text x="525.0" y="424.0" text-anchor="middle" font-size="18" font-weight="600" fill="#f8fafc">Script del Worker</text>
+<text x="525.0" y="446.0" text-anchor="middle" font-size="14" fill="#cbd5e1">.output/server</text>
+<text x="525.0" y="466.0" text-anchor="middle" font-size="14" fill="#cbd5e1">SSR y server/api</text>
+<text x="525.0" y="486.0" text-anchor="middle" font-size="14" fill="#cbd5e1">Solo cuando hace falta</text>
+</svg>

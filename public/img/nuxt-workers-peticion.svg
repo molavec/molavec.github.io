@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 500" width="720" height="500" role="img" aria-label="Flujo de una petición: si coincide con un archivo estático se sirve directo; si no, se ejecuta el Worker." font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker></defs>
+<rect width="720" height="500" rx="16" fill="#0f172a"/>
+<rect x="250" y="24" width="220" height="56" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+<text x="360.0" y="58.0" text-anchor="middle" font-size="18" font-weight="600" fill="#f8fafc">Navegador</text>
+<path d="M360 80L360 122" stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="190" y="126" width="340" height="84" rx="10" fill="#1e293b" stroke="#60a5fa" stroke-width="2"/>
+<text x="360.0" y="164.0" text-anchor="middle" font-size="18" font-weight="600" fill="#f8fafc">¿Coincide con un archivo</text>
+<text x="360.0" y="186.0" text-anchor="middle" font-size="14" fill="#cbd5e1">de .output/public?</text>
+<path d="M250 210L170 286" stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="180" y="244" text-anchor="end" font-size="16" font-weight="700" fill="#4ade80">Sí</text>
+<path d="M470 210L550 286" stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="540" y="244" text-anchor="start" font-size="16" font-weight="700" fill="#fb923c">No</text>
+<rect x="30" y="290" width="290" height="92" rx="10" fill="#1e293b" stroke="#4ade80" stroke-width="2"/>
+<text x="175.0" y="322.0" text-anchor="middle" font-size="18" font-weight="600" fill="#f8fafc">Se sirve el archivo</text>
+<text x="175.0" y="344.0" text-anchor="middle" font-size="14" fill="#cbd5e1">/_nuxt/*.js, /robots.txt</text>
+<text x="175.0" y="364.0" text-anchor="middle" font-size="14" fill="#cbd5e1">Gratis y sin CPU del Worker</text>
+<rect x="400" y="290" width="290" height="92" rx="10" fill="#1e293b" stroke="#fb923c" stroke-width="2"/>
+<text x="545.0" y="322.0" text-anchor="middle" font-size="18" font-weight="600" fill="#f8fafc">Se ejecuta el Worker</text>
+<text x="545.0" y="344.0" text-anchor="middle" font-size="14" fill="#cbd5e1">.output/server/index.mjs</text>
+<text x="545.0" y="364.0" text-anchor="middle" font-size="14" fill="#cbd5e1">Cuenta como invocación</text>
+<path d="M480 382L430 416" stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M610 382L640 416" stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="330" y="420" width="170" height="56" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+<text x="415.0" y="454.0" text-anchor="middle" font-size="18" font-weight="600" fill="#f8fafc">SSR → HTML</text>
+<rect x="520" y="420" width="180" height="56" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+<text x="610.0" y="454.0" text-anchor="middle" font-size="18" font-weight="600" fill="#f8fafc">/api/* → JSON</text>
+</svg>
