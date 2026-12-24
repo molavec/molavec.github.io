@@ -214,36 +214,35 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="not-prose my-6">
-    <div
-      class="relative overflow-hidden rounded-box border border-base-300 bg-base-100"
-      :style="{ height: `${height}px` }"
-    >
-      <p v-if="!svg" class="p-4 text-sm text-base-content/60">Cargando diagrama…</p>
-      <div
-        v-show="svg"
-        ref="frame"
-        class="size-full cursor-grab touch-none outline-none focus-visible:ring-2 focus-visible:ring-primary active:cursor-grabbing [&_svg]:size-full"
-        tabindex="0"
-        role="img"
-        aria-label="Diagrama interactivo: arrastra para mover, Ctrl y rueda para hacer zoom"
-        @wheel="onWheel($event, inline, frame)"
-        @keydown="onKey($event, inline)"
-        @dblclick="reset(inline)"
-        @pointerdown="onPointerDown"
-        @pointermove="onPointerMove($event, inline, frame)"
-        @pointerup="onPointerEnd"
-        @pointercancel="onPointerEnd"
-        v-html="svg"
-      />
-      <div v-if="svg" class="absolute right-2 top-2 flex gap-1">
-        <button type="button" class="btn btn-xs btn-square bg-base-200" aria-label="Acercar" title="Acercar" @click="inline?.zoomBy(STEP)">+</button>
-        <button type="button" class="btn btn-xs btn-square bg-base-200" aria-label="Alejar" title="Alejar" @click="inline?.zoomBy(1 / STEP)">−</button>
-        <button type="button" class="btn btn-xs bg-base-200" aria-label="Restablecer vista" title="Restablecer (doble clic)" @click="reset(inline)">Ajustar</button>
-        <button type="button" class="btn btn-xs bg-base-200" aria-label="Pantalla completa" title="Pantalla completa" @click="openFull">Ampliar</button>
+    <div class="overflow-hidden rounded-box border border-base-300 bg-base-100">
+      <div class="flex items-center justify-between gap-2 border-b border-base-300 bg-base-200 px-3 py-1">
+        <span class="truncate text-xs text-base-content/60">Arrastra para mover · Ctrl + rueda para zoom</span>
+        <div v-if="svg" class="flex shrink-0 gap-1">
+          <button type="button" class="btn btn-xs btn-square btn-ghost" aria-label="Acercar" title="Acercar" @click="inline?.zoomBy(STEP)">+</button>
+          <button type="button" class="btn btn-xs btn-square btn-ghost" aria-label="Alejar" title="Alejar" @click="inline?.zoomBy(1 / STEP)">−</button>
+          <button type="button" class="btn btn-xs btn-ghost" aria-label="Restablecer vista" title="Restablecer (doble clic)" @click="reset(inline)">Ajustar</button>
+          <button type="button" class="btn btn-xs btn-ghost" aria-label="Pantalla completa" title="Pantalla completa" @click="openFull">Ampliar</button>
+        </div>
       </div>
-      <p v-if="svg" class="pointer-events-none absolute bottom-1 left-2 text-xs text-base-content/50">
-        Arrastra para mover · Ctrl + rueda para zoom
-      </p>
+      <div class="relative" :style="{ height: `${height}px` }">
+        <p v-if="!svg" class="p-4 text-sm text-base-content/60">Cargando diagrama…</p>
+        <div
+          v-show="svg"
+          ref="frame"
+          class="size-full cursor-grab touch-none outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary active:cursor-grabbing [&_svg]:size-full"
+          tabindex="0"
+          role="img"
+          aria-label="Diagrama interactivo: arrastra para mover, Ctrl y rueda para hacer zoom"
+          @wheel="onWheel($event, inline, frame)"
+          @keydown="onKey($event, inline)"
+          @dblclick="reset(inline)"
+          @pointerdown="onPointerDown"
+          @pointermove="onPointerMove($event, inline, frame)"
+          @pointerup="onPointerEnd"
+          @pointercancel="onPointerEnd"
+          v-html="svg"
+        />
+      </div>
     </div>
 
     <dialog
