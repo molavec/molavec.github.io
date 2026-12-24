@@ -216,6 +216,41 @@ Reglas de la spec: la cabecera va en **todas** las peticiones, el token **nunca*
 
 Cuando el access token caduca, el cliente hace `POST` al token endpoint con `grant_type=refresh_token`. Para clientes públicos, la spec exige que el authorization server **rote** el refresh token (cada uso entrega uno nuevo e invalida el anterior). El cliente no debe dar por hecho que le darán refresh token: es decisión del authorization server, y por eso la spec dice que el MCP **no** debe poner `offline_access` en su `scope` ni en `scopes_supported`: un refresh token no es un requisito del recurso.
 
+### 3.9. Ciclo de vida del código y del token
+
+Los dos son credenciales que solo avanzan hacia el final: ninguno «resucita». Tenerlo claro evita bugs como aceptar un código dos veces.
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    [*] --> Emitido: el usuario aprueba el consentimiento
+    Emitido --> Usado: canje correcto con code_verifier
+    Emitido --> Expirado: pasa su vida corta, de segundos
+    Usado --> [*]
+    Expirado --> [*]
+    note right of Usado
+        Un segundo intento con el mismo código
+        debe fallar, y conviene revocar
+        los tokens que ya emitió
+    end note
+```
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    [*] --> Activo: canje del código o refresh
+    Activo --> Expirado: llega exp
+    note right of Expirado
+        El cliente pide otro token con el refresh token
+        y nace un token nuevo en estado Activo
+    end note
+    Activo --> Revocado: el usuario desconecta el cliente o se cambia el secreto
+    Expirado --> [*]
+    Revocado --> [*]
+```
+
+El access token expirado solo vuelve a «activo» emitiendo **otro** token con el refresh token; el expirado en sí no se reactiva. Y cuánto de fácil es llegar a «revocado» es justo lo que distingue las tres arquitecturas de la sección siguiente.
+
 ## 4. Tres arquitecturas
 
 El resource server (tu MCP) es siempre el mismo. Lo que varía es **quién es el authorization server** y **cómo se verifica el token**.
